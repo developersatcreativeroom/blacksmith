@@ -1,0 +1,30 @@
+# Blacksmith Engineering
+
+> Blacksmith Engineering is an engineering-led metal fabrication and industrial solutions company, bringing together engineering design, structural analysis, advanced manufacturing and practical fabrication expertise to deliver solutions that meet the demanding requirements of modern industry.
+
+## Main Pages
+
+- [Home](http://localhost/): Engineering-led metal fabrication and industrial solutions.
+- [About Us](http://localhost/about): Our engineering approach, manufacturing capabilities, industries served and commitment to quality.
+- [Capabilities](http://localhost/capabilities): Engineering, reverse engineering, fabrication, laser cutting, press brake bending, welding with NDT and quality assurance.
+- [Products](http://localhost/products): Engineered fabricated products across five product ranges.
+- [News](http://localhost/blogs): Latest news and articles.
+- [Contact](http://localhost/enquiries): Request a quote or contact our team.
+
+## Capabilities
+
+- [ENGINEERING CAPABILITY](http://localhost/capabilities#engineering-capability)
+- [REVERSE ENGINEERING & 3D SCANNING](http://localhost/capabilities#reverse-engineering-3d-scanning)
+- [END-TO-END METAL FABRICATION](http://localhost/capabilities#end-to-end-metal-fabrication)
+- [CNC LASER CUTTING](http://localhost/capabilities#cnc-laser-cutting)
+- [CNC PRESS BRAKE BENDING & METAL FORMING](http://localhost/capabilities#cnc-press-brake-bending-metal-forming)
+- [WELDING & FABRICATION](http://localhost/capabilities#welding-fabrication)
+- [Quality Assurance, Inspection & Packaging](http://localhost/capabilities#quality-assurance-inspection-packaging)
+
+## Product Ranges
+
+- [Engineered Transport Frames & Skids](http://localhost/products/transport-frames-and-skids)
+- [Industrial Storage & Handling](http://localhost/products/industrial-storage-and-handling)
+- [Engineered Access Systems – Ladders, Platforms & Stairways](http://localhost/products/engineered-access-systems)
+- [Industrial Workbenches & Tooling trollies](http://localhost/products/industrial-workbenches-and-tooling-trollies)
+- [Engineered Lifting & Material Handling Solutions](http://localhost/products/lifting-and-material-handling)

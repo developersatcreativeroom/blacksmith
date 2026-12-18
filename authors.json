@@ -1,0 +1,74 @@
+{
+  "authors": [
+    {
+      "id": 1,
+      "name": "Dr. Amit Sharma",
+      "image": "/uploads/authors/amit-sharma.jpg",
+      "email": "amit.sharma@secondmedic.com",
+      "contact": "+91-9876543210"
+    },
+    {
+      "id": 2,
+      "name": "Dr. Neha Verma",
+      "image": "/uploads/authors/neha-verma.jpg",
+      "email": "neha.verma@secondmedic.com",
+      "contact": "+91-9876543211"
+    },
+    {
+      "id": 3,
+      "name": "Dr. Rahul Mehta",
+      "image": "/uploads/authors/rahul-mehta.jpg",
+      "email": "rahul.mehta@secondmedic.com",
+      "contact": "+91-9876543212"
+    },
+    {
+      "id": 4,
+      "name": "Dr. Priya Singh",
+      "image": "/uploads/authors/priya-singh.jpg",
+      "email": "priya.singh@secondmedic.com",
+      "contact": "+91-9876543213"
+    },
+    {
+      "id": 5,
+      "name": "Dr. Ankit Patel",
+      "image": "/uploads/authors/ankit-patel.jpg",
+      "email": "ankit.patel@secondmedic.com",
+      "contact": "+91-9876543214"
+    },
+    {
+      "id": 6,
+      "name": "Dr. Kavita Rao",
+      "image": "/uploads/authors/kavita-rao.jpg",
+      "email": "kavita.rao@secondmedic.com",
+      "contact": "+91-9876543215"
+    },
+    {
+      "id": 7,
+      "name": "Dr. Suresh Iyer",
+      "image": "/uploads/authors/suresh-iyer.jpg",
+      "email": "suresh.iyer@secondmedic.com",
+      "contact": "+91-9876543216"
+    },
+    {
+      "id": 8,
+      "name": "Dr. Pooja Malhotra",
+      "image": "/uploads/authors/pooja-malhotra.jpg",
+      "email": "pooja.malhotra@secondmedic.com",
+      "contact": "+91-9876543217"
+    },
+    {
+      "id": 9,
+      "name": "Dr. Rohan Gupta",
+      "image": "/uploads/authors/rohan-gupta.jpg",
+      "email": "rohan.gupta@secondmedic.com",
+      "contact": "+91-9876543218"
+    },
+    {
+      "id": 10,
+      "name": "Dr. Sneha Kulkarni",
+      "image": "/uploads/authors/sneha-kulkarni.jpg",
+      "email": "sneha.kulkarni@secondmedic.com",
+      "contact": "+91-9876543219"
+    }
+  ]
+}
