@@ -95,13 +95,13 @@
                                         </a>
                                     </li>
 
-                                    <!-- Company -->
-                                    <li>
-
+                                    <!-- About -->
+                                    <li class="bk-no-dropdown">
                                         <a href="{{ route('about.index') }}">
-                                            Company
+                                            About
                                         </a>
 
+                                        {{-- Company dropdown commented out
                                         <ul class="sub-menu">
 
                                             <li>
@@ -115,6 +115,7 @@
                                             <!--        Careers-->
                                             <!--    </a>-->
                                             <!--</li>-->
+                                        --}}
 
                                             {{-- <li>
                                                 <a href="{{ route('gallery.index') }}">
@@ -128,8 +129,7 @@
                                                 </a>
                                             </li> --}}
 
-                                        </ul>
-
+                                        {{-- </ul> --}}
                                     </li>
 
                                     <!-- Capabilities -->
@@ -179,7 +179,7 @@
                                             Products
                                         </a>
 
-                                        <ul class="sub-menu">
+                                        <ul class="sub-menu bk-products-menu">
 
                                             @foreach ($categories as $category)
                                                 <li>
@@ -203,18 +203,23 @@
                                                     @endif
                                                 </li>
                                             @endforeach
+                                            <li class="bk-menu-cta">
+                                                <a href="{{ route('products.index') }}">
+                                                    View All Products <i class="fal fa-long-arrow-right"></i>
+                                                </a>
+                                            </li>
 
                                         </ul>
 
                                     </li>
 
                                     <!-- News -->
-                                    <li>
-
+                                    <li class="bk-no-dropdown">
                                         <a href="{{ route('blogs.index') }}">
                                             News
                                         </a>
 
+                                        {{-- News dropdown commented out
                                         <ul class="sub-menu">
 
                                             <li>
@@ -230,7 +235,7 @@
                                             </li>
 
                                         </ul>
-
+                                        --}}
                                     </li>
 
                                     <!-- Contact -->

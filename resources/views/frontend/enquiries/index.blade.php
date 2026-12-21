@@ -1,5 +1,21 @@
 @extends('frontend.layouts.app')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261218" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/contact-premium.css') }}?v=20261218c" />
+@endpush
+
 @section('content')
+    @php
+        $img = fn ($path) => asset('assets/frontend/img/' . $path);
+        $email = config('constants.address.email');
+        $phones = [config('constants.address.contact3'), config('constants.address.contact2')];
+        $telLink = fn ($number) => 'tel:+' . preg_replace('/\D/', '', $number);
+        $address = trim(config('constants.address.add1'));
+        $mapUrl = config('constants.social-links.address');
+        $mapEmbed = 'https://maps.google.com/maps?q=' . rawurlencode($address) . '&z=15&output=embed';
+        $whatsapp = 'https://wa.me/' . preg_replace('/\D/', '', config('constants.address.contact2')) . '?text=' . rawurlencode('Hello Blacksmith, I would like a quote for fabrication work.');
+    @endphp
 
     <!-- Page Title Area Start -->
     <section class="page-title-area">
@@ -20,126 +36,171 @@
     </section>
     <!--page-title-area end-->
 
+    <div class="bk-home bk-contactpg">
 
-    <!--contact__section start-->
-    <div class="contact__section pt-180 pb-140 pt-lg-120 pb-lg-120">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4">
-                    <a href="{{ config('constants.social-links.contact') }}">
-                        <div class="contact__info__wrapper me-xxl-4 pe-xxl-5 mb-45">
-                            <div class="single__info__box">
-                                <div class="icon">
-                                    <i class="bi bi-telephone"></i>
-                                </div>
-                                <span>{{ config('constants.address.contact1') }}</span>
-                            </div>
-                        </div>
-                    </a>
+        <!-- Contact intro & cards -->
+        <section class="bk-cnt-intro">
+            <div class="container">
+                <div class="bk-cnt-intro__head text-center">
+                    <span class="bk-eyebrow bk-eyebrow--center">Get In Touch</span>
+                    <h2 class="bk-heading">Let's build something <span>that lasts.</span></h2>
+                    <p>Share your drawing, sample or idea. Our engineering team will review your requirement and get back to you with the right solution and a clear quotation.</p>
                 </div>
-                <div class="col-lg-4">
-                    <a href="{{ config('constants.social-links.address') }}">
-                        <div class="contact__info__wrapper me-xxl-4 pe-xxl-5 mb-45">
-                            <div class="single__info__box">
-                                <div class="icon">
-                                    <i class="bi bi-geo-alt"></i>
-                                </div>
-                                <span>{{ config('constants.address.add1') }}{{ config('constants.address.add2') }}</span>
-                            </div>
+
+                <div class="row g-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="bk-cnt-card">
+                            <span class="bk-cnt-card__icon"><i class="fal fa-phone-alt"></i></span>
+                            <small>Call Us</small>
+                            @foreach ($phones as $phone)
+                                <a href="{{ $telLink($phone) }}" class="bk-cnt-card__value">{{ $phone }}</a>
+                            @endforeach
+                            <span class="bk-cnt-card__note">Mon – Sat, {{ config('constants.address.office-time') }}</span>
                         </div>
-                    </a>
-                </div>
-                <div class="col-lg-4">
-                    <a href="{{ config('constants.social-links.email') }}">
-                        <div class="contact__info__wrapper me-xxl-4 pe-xxl-5 mb-45">
-                            <div class="single__info__box">
-                                <div class="icon">
-                                    <i class="bi bi-envelope"></i>
-                                </div>
-                                <span>{{ config('constants.address.email') }}</span>
-                            </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="bk-cnt-card">
+                            <span class="bk-cnt-card__icon"><i class="fal fa-envelope"></i></span>
+                            <small>Email Us</small>
+                            <a href="mailto:{{ $email }}" class="bk-cnt-card__value">{{ $email }}</a>
+                            <span class="bk-cnt-card__note">Drawings &amp; RFQs welcome</span>
                         </div>
-                    </a>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="contact-form-one">
-                        <h3 class="section__title__one mb-50">Send Us Message</h3>
-                        <form class="widget-form" action="{{ route('enquiries.submit') }}" method="POST" id="enquiryForm"
-                            novalidate>
-
-                            @csrf
-
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label class="label">Full Name</label>
-                                    <input type="text" name="name" placeholder="Enter Full Name" required>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="label">Email Address</label>
-                                    <input type="email" name="email" placeholder="Enter Email Address" required>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="label">Phone Number</label>
-                                    <input type="text" name="phone" placeholder="Enter Phone Number" maxlength="10"
-                                        inputmode="numeric" required>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="label">Company Name</label>
-                                    <input type="text" name="company_name" placeholder="Enter Company Name">
-                                </div>
-
-                                <div class="col-md-12">
-                                    <label class="label">Subject</label>
-                                    <input type="text" name="subject" placeholder="Enter Subject" required>
-                                </div>
-                                <!-- <div class="col-md-6">-->
-                                <!--    <label class="label">Product</label>-->
-
-                                <!--    @if (!empty($product))
-    -->
-                                <!--        <input type="text" name="product_name" value="{{ $product->name }}" readonly>-->
-                                <!--        <input type="hidden" name="product_id" value="{{ $product->id }}">-->
-                            <!--    @else-->
-                                <!--        <select name="product_id" class="custom-select" required>-->
-                                <!--            <option value="">Select Product</option>-->
-
-                                <!--            @foreach ($products as $item)
-    -->
-                                <!--                <option value="{{ $item->id }}">-->
-                                <!--                    {{ $item->name }}-->
-                                <!--                </option>-->
-                                <!--
-    @endforeach-->
-                                <!--        </select>-->
-                                <!--
-    @endif-->
-                                <!--</div>-->
-                                <div class="col-md-12 mb-25">
-                                    <label class="label">Question</label>
-                                    <textarea name="message" placeholder="Write Your Questions" required></textarea>
-                                </div>
-                                @include('frontend.partials.captcha')
-                                <div class="col-12">
-                                    <button class="ht_btn hover-bg border-0">Send Message</button>
-                                </div>
-                            </div>
-                        </form>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="bk-cnt-card">
+                            <span class="bk-cnt-card__icon"><i class="fal fa-map-marker-alt"></i></span>
+                            <small>Visit Our Works</small>
+                            <a href="{{ $mapUrl }}" target="_blank" rel="noopener" class="bk-cnt-card__value bk-cnt-card__value--sm">{{ $address }}, {{ config('constants.address.add2') }}</a>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="bk-cnt-card bk-cnt-card--dark">
+                            <span class="bk-cnt-card__icon"><i class="bi bi-whatsapp"></i></span>
+                            <small>Quick Response</small>
+                            <span class="bk-cnt-card__value">Chat on WhatsApp</span>
+                            <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="bk-btn bk-btn--primary">Start Chat <i class="bi bi-arrow-right"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- Enquiry form -->
+        <section class="bk-cnt-form-sec">
+            <div class="container">
+                <div class="bk-quote-box">
+                    <div class="row g-0">
+                        <div class="col-lg-5">
+                            <div class="bk-quote-box__info" style="--bk-bg: url('{{ $img('case/case-3a.jpg') }}');">
+                                <span class="bk-eyebrow bk-eyebrow--light">Send Us A Message</span>
+                                <h2 class="bk-heading bk-heading--light">Tell us about your <span>project.</span></h2>
+                                <p>From a single custom part to complete production runs, we engineer, fabricate, inspect and deliver.</p>
+
+                                <ol class="bk-cnt-steps">
+                                    <li><span>01</span><div><strong>Share your requirement</strong>Drawing, sample, photo or idea.</div></li>
+                                    <li><span>02</span><div><strong>Engineering review</strong>Design, material &amp; process advice.</div></li>
+                                    <li><span>03</span><div><strong>Clear quotation</strong>Transparent pricing and timelines.</div></li>
+                                </ol>
+
+                                <ul class="bk-checks">
+                                    <li><i class="bi bi-check2"></i> Free, no-obligation quotation</li>
+                                    <li><i class="bi bi-check2"></i> Your details stay private</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <form class="bk-form" action="{{ route('enquiries.submit') }}" method="POST" id="enquiryForm"
+                                novalidate>
+
+                                @csrf
+
+                                <div class="bk-form__head">
+                                    <div>
+                                        <h3 class="bk-form__title">Send Us Message</h3>
+                                        <p class="bk-form__sub">Fields marked * are required</p>
+                                    </div>
+                                    <span class="bk-form__badge"><i class="bi bi-clock-history"></i> Reply within 1 business day</span>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="bk-field">
+                                            <span>Full Name *</span>
+                                            <input type="text" name="name" placeholder="Enter Full Name" required>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="bk-field">
+                                            <span>Email Address *</span>
+                                            <input type="email" name="email" placeholder="Enter Email Address" required>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="bk-field">
+                                            <span>Phone Number *</span>
+                                            <input type="text" name="phone" placeholder="Enter Phone Number" maxlength="10"
+                                                inputmode="numeric" required>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="bk-field">
+                                            <span>Company Name</span>
+                                            <input type="text" name="company_name" placeholder="Enter Company Name">
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="bk-field">
+                                            <span>Subject *</span>
+                                            <input type="text" name="subject" placeholder="Enter Subject" required>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="bk-field">
+                                            <span>Question *</span>
+                                            <textarea name="message" rows="5" placeholder="Write Your Questions" required></textarea>
+                                        </label>
+                                    </div>
+                                    @include('frontend.partials.captcha')
+                                </div>
+                                <button type="submit" id="submitBtn" class="bk-btn bk-btn--primary bk-btn--lg bk-btn--block">
+                                    Send Message <i class="bi bi-arrow-right"></i>
+                                </button>
+                                <p class="bk-form__note"><i class="bi bi-shield-lock"></i> We never share your information. No spam, ever.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map -->
+        <section class="bk-cnt-map">
+            <iframe src="{{ $mapEmbed }}" title="Blacksmith Engineering location" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="container">
+                <div class="bk-cnt-map__card">
+                    <span class="bk-cnt-card__icon"><i class="fal fa-industry"></i></span>
+                    <h3>Blacksmith Engineering</h3>
+                    <p>{{ $address }}, {{ config('constants.address.add2') }}</p>
+                    <ul>
+                        <li><i class="fal fa-clock"></i> Mon – Sat, {{ config('constants.address.office-time') }}</li>
+                        <li><i class="fal fa-phone-alt"></i> <a href="{{ $telLink($phones[0]) }}">{{ $phones[0] }}</a></li>
+                    </ul>
+                    <a href="{{ $mapUrl }}" target="_blank" rel="noopener" class="bk-btn bk-btn--dark">Get Directions <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
     </div>
 
-    <!--contact__section end-->
-
-    <!-- cta__area start -->
+    {{-- CTA replaced by the map section on this page
     @include('frontend.partials.cta')
-    <!-- cta__area end -->
+    --}}
 
 @endsection
 
