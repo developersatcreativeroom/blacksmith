@@ -12,11 +12,11 @@
     "email": "info@blacksmith.local",
     "address": {
         "@type": "PostalAddress",
-        "streetAddress": "7A, Bulandpur Road, Gadaipur",
-        "addressLocality": "Jalandhar",
-        "addressRegion": "Punjab",
-        "postalCode": "144012",
-        "addressCountry": "IN"
+        "streetAddress": "Unit 7, 6–8 Ryelane St",
+        "addressLocality": "Maddington",
+        "addressRegion": "WA",
+        "postalCode": "6109",
+        "addressCountry": "AU"
     },
     "brand": {
         "@type": "Brand",

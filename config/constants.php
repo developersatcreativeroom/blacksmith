@@ -12,8 +12,8 @@ return [
     'contact2'=>'+91 98785-99020',
     'contact3'=>'+91-98155-24499',
     
-    'add1'=>'7A, Bulandpur Road, Gadaipur, Jalandhar, Punjab 144012 ',
-    'add2'=>'PUNJAB INDIA',
+    'add1'=>'Unit 7, 6–8 Ryelane St, Maddington WA 6109 ',
+    'add2'=>'AUSTRALIA',
     'office-time'=> '9:00AM - 6:30PM',
 
 
@@ -32,7 +32,7 @@ return [
     'twitter'=>'',
     'linkedin'=>'',
     'contact'=>'tel:+919878599020',
-    'address'=>'https://maps.app.goo.gl/qNZLvPTJ4TM33uNu6',
+    'address'=>'https://www.google.com/maps/search/?api=1&query=Unit+7%2C+6-8+Ryelane+St%2C+Maddington+WA+6109%2C+Australia',
     'email'=>'mailto:info@blacksmith.local',
     'instagram'=>'#',
     'youtube'=>'#',

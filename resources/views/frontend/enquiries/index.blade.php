@@ -13,7 +13,7 @@
         $telLink = fn ($number) => 'tel:+' . preg_replace('/\D/', '', $number);
         $address = trim(config('constants.address.add1'));
         $mapUrl = config('constants.social-links.address');
-        $mapEmbed = 'https://maps.google.com/maps?q=' . rawurlencode($address) . '&z=15&output=embed';
+        $mapEmbed = 'https://maps.google.com/maps?q=' . rawurlencode($address . ', Australia') . '&z=15&output=embed';
         $whatsapp = 'https://wa.me/' . preg_replace('/\D/', '', config('constants.address.contact2')) . '?text=' . rawurlencode('Hello Blacksmith, I would like a quote for fabrication work.');
     @endphp
 

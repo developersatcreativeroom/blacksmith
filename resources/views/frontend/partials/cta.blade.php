@@ -13,7 +13,7 @@
             <div class="col-xl-7 col-lg-6">
                 <div class="map__area">
                     <iframe
-                        src="https://maps.google.com/maps?q=7A%2C%20Bulandpur%20Road%2C%20Gadaipur%2C%20Jalandhar%2C%20Punjab%20144012&z=15&output=embed"
+                        src="https://maps.google.com/maps?q={{ rawurlencode(trim(config('constants.address.add1')) . ', Australia') }}&z=15&output=embed"
                         width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
