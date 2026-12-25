@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/metisMenu.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/aos.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/spacing.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/main.css') }}?v=20261218d" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/main.css') }}?v=20261223h" />
 
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){

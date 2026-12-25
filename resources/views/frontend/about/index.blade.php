@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261218" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/about-premium.css') }}?v=20261218" />
 @endpush
 
@@ -119,6 +119,7 @@
         </section>
 
         <!-- Sectors -->
+        {{-- Sectors commented out to shorten the about page
         <section class="bk-section bk-ab-sectors">
             <div class="container">
                 <div class="row justify-content-center text-center">
@@ -139,8 +140,10 @@
                 <p class="bk-ab-sectors__note">Regardless of the industry or application, our focus remains on understanding the client's requirements and delivering solutions that are practical, technically sound and fit for purpose.</p>
             </div>
         </section>
+        --}}
 
         <!-- Quality -->
+        {{-- Quality commented out to shorten the about page
         <section class="bk-section bk-ab-quality">
             <div class="container">
                 <div class="row align-items-center g-5">
@@ -160,6 +163,7 @@
                 </div>
             </div>
         </section>
+        --}}
 
         <!-- One Partner -->
         <section class="bk-section bk-ab-partner">
@@ -173,7 +177,7 @@
                         </div>
                         <div class="col-lg-7 order-lg-1">
                             <div class="bk-ab-partner__body">
-                                <span class="bk-ab-num">05</span>
+                                <span class="bk-ab-num">03</span>
                                 <h2 class="bk-heading">One Partner. <span>Complete Project Responsibility.</span></h2>
                                 <p class="bk-ab-text">We recognise the challenges clients face when coordinating multiple suppliers for engineering, manufacturing and fabrication requirements. Our integrated business model brings these capabilities together, providing clients with a coordinated solution from initial enquiry and engineering development through to manufacturing, quality assurance and final delivery.</p>
                                 <p class="bk-ab-text">Whether it involves a single precision-engineered component, a customised industrial product or a complete fabrication project, we approach every requirement with the same commitment to engineering integrity, manufacturing quality and dependable delivery.</p>
@@ -186,6 +190,7 @@
         </section>
 
         <!-- Tagline -->
+        {{-- Tagline commented out to shorten the about page
         <section class="bk-statement bk-ab-tagline" style="background-image: url('{{ $img('case/project-15d.jpg') }}');">
             <div class="container">
                 <div class="bk-statement__inner" data-aos="zoom-in" data-aos-duration="900">
@@ -193,11 +198,13 @@
                 </div>
             </div>
         </section>
+        --}}
 
     </div>
 
     
     <!-- testimonial__area start -->
+    {{-- Testimonials commented out to shorten the about page
      <section class="testimonial__area">
         <div class="testimonial__section__wrapper2 pb-80 pb-lg-60 pt-80">
             <img class="shapes__1" src="{{ asset('assets/frontend/img/shape/faq-line-5a.svg') }}" alt="Shape">
@@ -745,6 +752,7 @@
             </div>
         </div>
     </section>
+    --}}
     <!-- testimonial__area end -->
 
     <!-- cta__area start -->

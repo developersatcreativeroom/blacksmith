@@ -1,10 +1,10 @@
 @extends('frontend.layouts.app')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261218" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/about-premium.css') }}?v=20261218" />
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/products-premium.css') }}?v=20261218f" />
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/capabilities-premium.css') }}?v=20261218a" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/products-premium.css') }}?v=20261223b" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/capabilities-premium.css') }}?v=20261223c" />
 @endpush
 
 @section('content')
@@ -78,6 +78,24 @@
                                 <p class="bk-cap__subtitle">{{ $capability['subtitle'] }}</p>
                             @endif
 
+                            {{-- <p class="bk-cap__summary">{{ $capability['summary'] }}</p> --}}
+
+                            {{-- First half of the original paragraphs --}}
+                            <div class="bk-pr-content bk-cap__text">
+                                @foreach (array_slice($capability['paragraphs'], 0, (int) ceil(count($capability['paragraphs']) / 2)) as $paragraph)
+                                    <p>{{ $paragraph }}</p>
+                                @endforeach
+                            </div>
+
+                            @if (!empty($capability['points']))
+                                <ul class="bk-cap__points">
+                                    @foreach ($capability['points'] as $point)
+                                        <li><i class="fal fa-check-circle"></i> <span>{{ $point }}</span></li>
+                                    @endforeach
+                                </ul>
+                            @endif
+
+                            {{-- Long content commented out to shorten the page
                             @if (!empty($capability['bullets']))
                                 <ul class="bk-cap__bullets">
                                     @foreach ($capability['bullets'] as $bullet)
@@ -91,6 +109,7 @@
                                     <p>{{ $paragraph }}</p>
                                 @endforeach
                             </div>
+                            --}}
 
                             @if (!empty($capability['ndt']))
                                 <div class="bk-cap-ndt">
@@ -105,11 +124,13 @@
                                             </div>
                                         @endforeach
                                     </div>
+                                    {{-- NDT paragraphs commented out to shorten the page
                                     <div class="bk-pr-content">
                                         @foreach ($capability['ndt']['paragraphs'] as $paragraph)
                                             <p>{{ $paragraph }}</p>
                                         @endforeach
                                     </div>
+                                    --}}
                                 </div>
                             @endif
 
@@ -120,6 +141,8 @@
                                 </div>
                             @endif
 
+                            {{-- Tagline commented out to shorten the page
+
                             @if (!empty($capability['tagline']))
                                 <div class="bk-pr-content">
                                     <blockquote>
@@ -129,9 +152,11 @@
                                     </blockquote>
                                 </div>
                             @endif
+                            --}}
                         </div>
                     </div>
 
+                    {{-- Extra pillar photos commented out to keep one photo per section
                     @if (!empty($capability['pillars']))
                         <div class="bk-cap-pillars">
                             @foreach ($capability['pillars'] as $pillar)
@@ -143,6 +168,7 @@
                             @endforeach
                         </div>
                     @endif
+                    --}}
                 </div>
             </section>
         @endforeach

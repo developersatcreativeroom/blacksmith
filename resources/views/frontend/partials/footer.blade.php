@@ -21,20 +21,25 @@
                         <h3>Quick Links</h3>
                         <ul class="fot-list">
                             <li>
-                                <a href="{{ route('about.index') }}">Company</a>
+                                <a href="{{ route('home.index') }}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('about.index') }}">About</a>
                             </li>
                             <li>
                                 <a href="{{ route('capabilities.index') }}">Capabilities</a>
                             </li>
                             <li>
-                                <a href="{{ route('products.index') }}"> Trade Events</a>
+                                <a href="{{ route('products.index') }}">Products</a>
                             </li>
                             {{-- <li>
                                 <a href="{{ route('catalogues.index')}}">E-Catalogue</a>
                             </li> --}}
+                            {{-- News link commented out
                             <li>
                                 <a href="{{ route('blogs.index') }}">News</a>
                             </li>
+                            --}}
                             <li>
                                 <a href="{{ route('enquiries.index') }}">Contact</a>
                             </li>
@@ -64,12 +69,19 @@
                     <div class="footer__widget mb-30">
                         <div class="footer__contact">
                             <h3>Contact Us</h3>
-                            <h4 class="phone__nimber mb-25">{{ config('constants.address.contact1') }}</h4>
+                            {{-- <h4 class="phone__nimber mb-25">{{ config('constants.address.contact1') }}</h4> --}}
+                            {{-- One number per line so a number never breaks mid-way --}}
+                            <h4 class="phone__nimber mb-25">
+                                @foreach (array_filter(array_map('trim', explode(',', (string) config('constants.address.contact1')))) as $phone)
+                                    <span class="d-block text-nowrap">{{ $phone }}</span>
+                                @endforeach
+                            </h4>
                             <p class="mb-0"><a href="{{ config('constants.social-links.address') }}">
                         <i class="fal fa-address-book"></i>
                     {{ config('constants.address.add1')  }}</a>
                             </p>
                             {{-- <p class="mb-35">{{ config('constants.address.add2') }}</p> --}}
+                            {{-- Footer social icons commented out
                             <div class="social_media">
                                 @if (config('constants.social-links.facebook'))
                                 <a href="{{ config('constants.social-links.facebook') }}">
@@ -81,15 +93,18 @@
                                     <i class="fab fa-instagram"></i>
                                 </a>
                                 @endif
+                            --}}
                                 {{-- <a href="#">
                                     <i class="fab fa-linkedin-in"></i>
                                 </a> --}}
+                            {{--
                                 @if (config('constants.social-links.youtube'))
                                 <a href="{{ config('constants.social-links.youtube') }}">
                                     <i class="fab fa-youtube"></i>
                                 </a>
                                 @endif
                             </div>
+                            --}}
                         </div>
                     </div>
                 </div>

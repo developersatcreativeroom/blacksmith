@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261208c" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
 @endpush
 
 @section('content')
@@ -65,7 +65,7 @@
 
         $steps = [
             ['icon' => 'fa-search', 'title' => 'Share Your Requirement', 'text' => 'Send drawings, a sample part or simply tell us what you need.'],
-            ['icon' => 'fa-comment-alt-lines', 'title' => 'Request a Quote', 'text' => 'Send the form or WhatsApp us. Our team replies with pricing.'],
+            ['icon' => 'fa-comment-alt-lines', 'title' => 'Request a Quote', 'text' => 'Send the form or call us. Our team replies with pricing.'],
             ['icon' => 'fa-clipboard-check', 'title' => 'Engineer & Fabricate', 'text' => 'We agree specifications, then design, fabricate and inspect.'],
             ['icon' => 'fa-truck', 'title' => 'Delivered to You', 'text' => 'Inspected, protected, carefully packed and delivered on time.'],
         ];
@@ -121,6 +121,7 @@
                                                 Explore Products
                                             </a>
                                         </div>
+                                        {{-- Hero rating strip commented out
                                         <div class="bk-hero__proof">
                                             <span class="bk-avatars">
                                                 <span>MC</span><span>DB</span><span>SM</span><span>+</span>
@@ -130,6 +131,7 @@
                                                 <small>Rated <strong>5.0</strong> by engineers &amp; project managers</small>
                                             </span>
                                         </div>
+                                        --}}
                                     </div>
                                 </div>
                             </div>
@@ -138,7 +140,9 @@
                 </div>
 
                 <div class="bk-hero__controls container">
+                    {{-- Hero slide numbers commented out
                     <div class="bk-hero__pagination"></div>
+                    --}}
                     <div class="bk-hero__arrows">
                         <button type="button" class="bk-hero__prev" aria-label="Previous slide"><i class="bi bi-arrow-left"></i></button>
                         <button type="button" class="bk-hero__next" aria-label="Next slide"><i class="bi bi-arrow-right"></i></button>
@@ -172,6 +176,7 @@
                 </div>
             </div>
 
+            {{-- Hero stats bar commented out
             <div class="bk-hero__stats">
                 <div class="container">
                     <div class="bk-stats">
@@ -194,9 +199,11 @@
                     </div>
                 </div>
             </div>
+            --}}
         </section>
 
         <!-- Trust bar -->
+        {{-- Trust bar commented out to shorten the home page
         <section class="bk-trust">
             <div class="container">
                 <div class="bk-trust__grid">
@@ -212,6 +219,7 @@
                 </div>
             </div>
         </section>
+        --}}
 
         <!-- About -->
         <section class="bk-section bk-about">
@@ -269,6 +277,7 @@
         </section>
 
         <!-- Marquee -->
+        {{-- Marquee commented out to shorten the home page
         <div class="bk-marquee" aria-hidden="true">
             <div class="bk-marquee__track">
                 @for ($i = 0; $i < 2; $i++)
@@ -278,6 +287,7 @@
                 @endfor
             </div>
         </div>
+        --}}
 
         <!-- Categories -->
         @if ($categories->isNotEmpty())
@@ -320,15 +330,17 @@
                     <div class="bk-help">
                         <span class="bk-help__icon"><i class="fal fa-user-hard-hat"></i></span>
                         <p><strong>Need a custom solution?</strong> Share your requirement and our engineers will recommend the right approach.</p>
-                        <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="bk-btn bk-btn--whatsapp">
+                        {{-- <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="bk-btn bk-btn--whatsapp">
                             <i class="bi bi-whatsapp"></i> Ask on WhatsApp
-                        </a>
+                        </a> --}}
+                        <a href="#quote" class="bk-btn bk-btn--primary">Get a Quote <i class="bi bi-arrow-right"></i></a>
                     </div>
                 </div>
             </section>
         @endif
 
         <!-- Featured Products -->
+        {{-- Featured Products commented out to shorten the home page
         @if ($products->isNotEmpty())
             <section class="bk-section bk-products">
                 <div class="container">
@@ -382,6 +394,7 @@
                 </div>
             </section>
         @endif
+        --}}
 
         <!-- Industries -->
         <section class="bk-section bk-industries">
@@ -411,22 +424,27 @@
         </section>
 
         <!-- Statement band -->
+        {{-- Statement band (part 1) commented out to shorten the home page
         <section class="bk-statement" style="background-image: url('{{ $img('chose/chose-video-bg-1.jpg') }}');">
             <div class="container">
                 <div class="bk-statement__inner" data-aos="zoom-in" data-aos-duration="900">
                     <span class="bk-eyebrow bk-eyebrow--light bk-eyebrow--center">The Blacksmith Promise</span>
                     <h2>Engineered beyond expectations. <span>Built</span> to last.</h2>
                     <p>Every product undergoes appropriate quality checks against defined client requirements and acceptance criteria before dispatch.</p>
+        --}}
                     {{-- <a class="popup-video bk-play" href="https://www.youtube.com/watch?v=9qUZ_94T0z0" aria-label="Play company video">
                         <span class="bk-play__btn"><i class="fas fa-play"></i></span>
                         <span class="bk-play__label">Watch how we build</span>
                     </a> --}}
+        {{-- Statement band (part 2) commented out to shorten the home page
                     <a href="{{ route('capabilities.index') }}" class="bk-btn bk-btn--primary bk-btn--lg">Explore Our Capabilities <i class="bi bi-arrow-right"></i></a>
                 </div>
             </div>
         </section>
+        --}}
 
         <!-- Values -->
+        {{-- Values commented out to shorten the home page
         <section class="bk-section bk-values">
             <div class="container">
                 <div class="row g-5 align-items-center">
@@ -461,6 +479,7 @@
                 </div>
             </div>
         </section>
+        --}}
 
         <!-- Process -->
         <section class="bk-section bk-section--dark bk-process">
@@ -487,6 +506,7 @@
         </section>
 
         <!-- Testimonials -->
+        {{-- Testimonials commented out (no customer reviews for now)
         <section class="bk-section bk-testimonials">
             <div class="container">
                 <div class="bk-section__head">
@@ -531,6 +551,7 @@
                 </div>
             </div>
         </section>
+        --}}
 
         <!-- Quote form -->
         <section class="bk-section bk-quote-sec" id="quote">
@@ -551,7 +572,7 @@
                                 <div class="bk-quote-box__contact">
                                     <a href="{{ $phoneLink }}"><span><i class="fal fa-phone-alt"></i></span> {{ $phoneDisplay }}</a>
                                     <a href="mailto:{{ $email }}"><span><i class="fal fa-envelope"></i></span> {{ $email }}</a>
-                                    <a href="{{ $whatsapp }}" target="_blank" rel="noopener"><span><i class="bi bi-whatsapp"></i></span> Chat on WhatsApp</a>
+                                    {{-- <a href="{{ $whatsapp }}" target="_blank" rel="noopener"><span><i class="bi bi-whatsapp"></i></span> Chat on WhatsApp</a> --}}
                                 </div>
                             </div>
                         </div>
@@ -563,8 +584,9 @@
                                         <h3 class="bk-form__title">Request your quote</h3>
                                         <p class="bk-form__sub">Takes less than a minute</p>
                                     </div>
-                                    <span class="bk-form__badge"><i class="bi bi-clock-history"></i> Reply within 1 business day</span>
+                                    {{-- <span class="bk-form__badge"><i class="bi bi-clock-history"></i> Reply within 1 business day</span> --}}
                                 </div>
+                                @include('frontend.partials.bk-quote-promise')
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <label class="bk-field">
@@ -617,6 +639,7 @@
         </section>
 
         <!-- FAQ -->
+        {{-- FAQ commented out to shorten the home page
         <section class="bk-section bk-faq">
             <div class="container">
                 <div class="row g-5">
@@ -663,8 +686,10 @@
                 </div>
             </div>
         </section>
+        --}}
 
         <!-- Blogs -->
+        {{-- Blogs commented out to shorten the home page
         @if ($blogs->isNotEmpty())
             <section class="bk-section bk-blogs">
                 <div class="container">
@@ -702,12 +727,13 @@
                 </div>
             </section>
         @endif
+        --}}
 
         <!-- Floating CTAs -->
         <div class="bk-float">
-            <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="bk-float__wa" aria-label="Chat on WhatsApp">
+            {{-- <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="bk-float__wa" aria-label="Chat on WhatsApp">
                 <i class="bi bi-whatsapp"></i>
-            </a>
+            </a> --}}
             <a href="#quote" class="bk-float__quote">
                 <i class="bi bi-lightning-charge-fill"></i> Get a Quote
             </a>
@@ -716,7 +742,7 @@
         <!-- Mobile sticky bar -->
         <div class="bk-mbar">
             <a href="{{ $phoneLink }}"><i class="bi bi-telephone"></i> Call</a>
-            <a href="{{ $whatsapp }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            {{-- <a href="{{ $whatsapp }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a> --}}
             <a href="#quote" class="bk-mbar__primary"><i class="bi bi-lightning-charge-fill"></i> Get Quote</a>
         </div>
 
@@ -736,13 +762,14 @@
                 effect: 'fade',
                 fadeEffect: { crossFade: true },
                 autoplay: { delay: 6000, disableOnInteraction: false },
-                pagination: {
-                    el: '.bk-hero__pagination',
-                    clickable: true,
-                    renderBullet: function (index, className) {
-                        return '<button type="button" class="' + className + '"><span>0' + (index + 1) + '</span></button>';
-                    }
-                },
+                // Hero slide numbers commented out
+                // pagination: {
+                //     el: '.bk-hero__pagination',
+                //     clickable: true,
+                //     renderBullet: function (index, className) {
+                //         return '<button type="button" class="' + className + '"><span>0' + (index + 1) + '</span></button>';
+                //     }
+                // },
                 navigation: { nextEl: '.bk-hero__next', prevEl: '.bk-hero__prev' }
             });
 

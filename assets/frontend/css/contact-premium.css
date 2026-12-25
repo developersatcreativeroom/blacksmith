@@ -285,3 +285,11 @@ a.bk-cnt-card__value:hover {
     justify-content: flex-end;
   }
 }
+
+/* Tighter spacing between sections */
+.bk-cnt-intro {
+  padding: 80px 0 50px;
+}
+.bk-cnt-form-sec {
+  padding: 20px 0 80px;
+}

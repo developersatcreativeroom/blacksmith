@@ -214,10 +214,12 @@
                                     </li>
 
                                     <!-- News -->
+                                    {{-- News menu commented out
                                     <li class="bk-no-dropdown">
                                         <a href="{{ route('blogs.index') }}">
                                             News
                                         </a>
+                                    --}}
 
                                         {{-- News dropdown commented out
                                         <ul class="sub-menu">
@@ -236,7 +238,7 @@
 
                                         </ul>
                                         --}}
-                                    </li>
+                                    {{-- </li> --}}
 
                                     <!-- Contact -->
                                     <li>
@@ -262,6 +264,7 @@
 
                                 </div>
 
+                                {{-- Header social icons commented out
                                 <div class="social_media header-social d-flex align-items-center">
                                     @if (config('constants.social-links.facebook'))
                                     <a href="{{ config('constants.social-links.facebook') }}" aria-label="Facebook">
@@ -279,6 +282,7 @@
                                     </a>
                                     @endif
                                 </div>
+                                --}}
                                 <div class="hamburger-menu">
                                     <a class="round-menu" href="javascript:void(0);">
                                         <i class="far fa-bars"></i>

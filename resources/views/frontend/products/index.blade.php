@@ -1,9 +1,9 @@
 @extends('frontend.layouts.app')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261218" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/about-premium.css') }}?v=20261218" />
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/products-premium.css') }}?v=20261218f" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/products-premium.css') }}?v=20261223b" />
 @endpush
 
 @section('content')
@@ -60,7 +60,7 @@
                     </div>
                     <div class="bk-pr-grid">
                         @foreach ($products as $item)
-                            @include('frontend.partials.bk-product-card', ['item' => $item, 'showCategory' => true])
+                            @include('frontend.partials.bk-product-card', ['item' => $item, 'showCategory' => true, 'hideImage' => true])
                         @endforeach
                     </div>
                     @if ($products->hasPages())
@@ -88,13 +88,17 @@
                         </div>
                         <div class="bk-pr-range__grid">
                             @foreach ($productCategories as $productCategory)
-                                <a href="#{{ $productCategory->slug }}" class="bk-pr-tile" data-aos="fade-up" data-aos-delay="{{ $loop->index * 80 }}">
+                                <a href="#{{ $productCategory->slug }}" class="bk-pr-tile bk-pr-tile--noimg" data-aos="fade-up" data-aos-delay="{{ $loop->index * 80 }}">
+                                    {{-- Tile photo commented out to keep photos to a minimum
                                     <span class="bk-pr-tile__img" style="background-image: url('{{ \App\Helper::fileUrl($productCategory->image) }}');"></span>
+                                    --}}
                                     <span class="bk-pr-tile__body">
                                         <span class="bk-pr-tile__num">{{ sprintf('%02d', $loop->iteration) }}</span>
                                         <span class="bk-pr-tile__icon"><i class="fal {{ $productIcons[$productCategory->slug] ?? 'fa-cogs' }}"></i></span>
                                         <span class="bk-pr-tile__title">{{ $productCategory->name }}</span>
+                                        {{-- Product count hidden on category cards
                                         <span class="bk-pr-tile__more">{{ $productCategory->products->count() }} {{ Str::plural('Product', $productCategory->products->count()) }} <i class="fal fa-arrow-down"></i></span>
+                                        --}}
                                     </span>
                                 </a>
                             @endforeach
@@ -121,7 +125,8 @@
                                     </div>
                                     <div class="bk-pr-cta">
                                         <a href="#{{ $productCategory->slug }}-products" class="bk-btn bk-btn--primary">
-                                            View {{ $productCategory->products->count() }} {{ Str::plural('Product', $productCategory->products->count()) }} <i class="bi bi-arrow-down"></i>
+                                            {{-- View {{ $productCategory->products->count() }} {{ Str::plural('Product', $productCategory->products->count()) }} --}}
+                                            View Products <i class="bi bi-arrow-down"></i>
                                         </a>
                                         <a href="{{ $phoneLink }}" class="bk-pr-cta__call">
                                             <i class="fal fa-phone-alt"></i> {{ $phoneDisplay }}
@@ -140,8 +145,14 @@
                                         {{ $titleStart }} <span>{{ $titleEnd }}</span>
                                     @endif
                                 </h2>
+                                @php
+                                    // Show only the first two paragraphs of the description
+                                    preg_match_all('#<p\b[^>]*>.*?</p>#s', preg_replace('#<blockquote\b.*?</blockquote>#s', '', (string) $productCategory->description), $descParas);
+                                    $shortDescription = $descParas[0] ? implode('', array_slice($descParas[0], 0, 2)) : $productCategory->description;
+                                @endphp
                                 <div class="bk-pr-content">
-                                    {!! $productCategory->description !!}
+                                    {{-- {!! $productCategory->description !!} --}}
+                                    {!! $shortDescription !!}
                                 </div>
                             </div>
                         </div>
@@ -154,7 +165,7 @@
                             <div class="bk-pr-grid">
                                 @foreach ($productCategory->products as $item)
                                     <div data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 80 }}">
-                                        @include('frontend.partials.bk-product-card', ['item' => $item])
+                                        @include('frontend.partials.bk-product-card', ['item' => $item, 'hideImage' => true])
                                     </div>
                                 @endforeach
                             </div>

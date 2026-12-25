@@ -33,7 +33,7 @@
                         <div class="bk-quote-box__contact">
                             <a href="{{ $quotePhoneLink }}"><span><i class="fal fa-phone-alt"></i></span> {{ $quotePhone }}</a>
                             <a href="mailto:{{ $quoteEmail }}"><span><i class="fal fa-envelope"></i></span> {{ $quoteEmail }}</a>
-                            <a href="{{ $quoteWhatsapp }}" target="_blank" rel="noopener"><span><i class="bi bi-whatsapp"></i></span> Chat on WhatsApp</a>
+                            {{-- <a href="{{ $quoteWhatsapp }}" target="_blank" rel="noopener"><span><i class="bi bi-whatsapp"></i></span> Chat on WhatsApp</a> --}}
                         </div>
                     </div>
                 </div>
@@ -46,8 +46,9 @@
                                 <h3 class="bk-form__title">Request your quote</h3>
                                 <p class="bk-form__sub">Takes less than a minute</p>
                             </div>
-                            <span class="bk-form__badge"><i class="bi bi-clock-history"></i> Reply within 1 business day</span>
+                            {{-- <span class="bk-form__badge"><i class="bi bi-clock-history"></i> Reply within 1 business day</span> --}}
                         </div>
+                        @include('frontend.partials.bk-quote-promise')
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="bk-field">

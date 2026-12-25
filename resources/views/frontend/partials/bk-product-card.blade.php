@@ -7,12 +7,17 @@
         . '?text=' . rawurlencode('Hello Blacksmith, I would like a quote for ' . $item->name . '.');
 @endphp
 
-<article class="bk-pcard" id="{{ $item->slug }}">
-    <button type="button" class="bk-pcard__media bk-pcard__open" data-bs-toggle="modal" data-bs-target="#bkProductModal" data-template="bk-product-{{ $item->id }}" aria-label="Read more about {{ $item->name }}">
-        <img src="{{ $cardImage }}" alt="{{ $item->name }}" loading="lazy">
-        <span class="bk-pcard__icon"><i class="fal {{ $cardIcon }}"></i></span>
-    </button>
+<article class="bk-pcard {{ !empty($hideImage) ? 'bk-pcard--noimg' : '' }}" id="{{ $item->slug }}">
+    @if (empty($hideImage))
+        <button type="button" class="bk-pcard__media bk-pcard__open" data-bs-toggle="modal" data-bs-target="#bkProductModal" data-template="bk-product-{{ $item->id }}" aria-label="Read more about {{ $item->name }}">
+            <img src="{{ $cardImage }}" alt="{{ $item->name }}" loading="lazy">
+            <span class="bk-pcard__icon"><i class="fal {{ $cardIcon }}"></i></span>
+        </button>
+    @endif
     <div class="bk-pcard__body">
+        @if (!empty($hideImage))
+            <span class="bk-pcard__badge"><i class="fal {{ $cardIcon }}"></i></span>
+        @endif
         @if (!empty($showCategory) && $item->category)
             <span class="bk-pcard__cat">{{ $item->category->name }}</span>
         @endif
@@ -29,16 +34,18 @@
             <a href="#quote" class="bk-pcard__quote" data-product="{{ $item->name }}" data-product-id="{{ $item->id }}">
                 <i class="fal fa-file-invoice"></i> Get Quote
             </a>
-            <a href="{{ $cardWhatsapp }}" target="_blank" rel="noopener" class="bk-pcard__wa" aria-label="Enquire about {{ $item->name }} on WhatsApp">
+            {{-- <a href="{{ $cardWhatsapp }}" target="_blank" rel="noopener" class="bk-pcard__wa" aria-label="Enquire about {{ $item->name }} on WhatsApp">
                 <i class="bi bi-whatsapp"></i> WhatsApp
-            </a>
+            </a> --}}
         </div>
     </div>
 
     <template id="bk-product-{{ $item->id }}">
-        <div class="bk-pmodal__media">
-            <img src="{{ $cardImage }}" alt="{{ $item->name }}">
-        </div>
+        @if (empty($hideImage))
+            <div class="bk-pmodal__media">
+                <img src="{{ $cardImage }}" alt="{{ $item->name }}">
+            </div>
+        @endif
         <div class="bk-pmodal__body">
             @if ($item->category)
                 <span class="bk-pcard__cat">{{ $item->category->name }}</span>
@@ -51,9 +58,9 @@
                 <a href="#quote" class="bk-btn bk-btn--primary" data-product="{{ $item->name }}" data-product-id="{{ $item->id }}">
                     Get Quote <i class="bi bi-arrow-right"></i>
                 </a>
-                <a href="{{ $cardWhatsapp }}" target="_blank" rel="noopener" class="bk-btn bk-btn--whatsapp">
+                {{-- <a href="{{ $cardWhatsapp }}" target="_blank" rel="noopener" class="bk-btn bk-btn--whatsapp">
                     <i class="bi bi-whatsapp"></i> WhatsApp
-                </a>
+                </a> --}}
             </div>
         </div>
     </template>

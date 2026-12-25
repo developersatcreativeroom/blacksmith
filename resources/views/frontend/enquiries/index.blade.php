@@ -1,8 +1,8 @@
 @extends('frontend.layouts.app')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261218" />
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/contact-premium.css') }}?v=20261218c" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/contact-premium.css') }}?v=20261223d" />
 @endpush
 
 @section('content')
@@ -48,7 +48,7 @@
                 </div>
 
                 <div class="row g-4">
-                    <div class="col-xl-3 col-md-6">
+                    <div class="col-xl-4 col-md-6">
                         <div class="bk-cnt-card">
                             <span class="bk-cnt-card__icon"><i class="fal fa-phone-alt"></i></span>
                             <small>Call Us</small>
@@ -58,7 +58,7 @@
                             <span class="bk-cnt-card__note">Mon – Sat, {{ config('constants.address.office-time') }}</span>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-md-6">
+                    <div class="col-xl-4 col-md-6">
                         <div class="bk-cnt-card">
                             <span class="bk-cnt-card__icon"><i class="fal fa-envelope"></i></span>
                             <small>Email Us</small>
@@ -66,13 +66,14 @@
                             <span class="bk-cnt-card__note">Drawings &amp; RFQs welcome</span>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-md-6">
+                    <div class="col-xl-4 col-md-6">
                         <div class="bk-cnt-card">
                             <span class="bk-cnt-card__icon"><i class="fal fa-map-marker-alt"></i></span>
                             <small>Visit Our Works</small>
                             <a href="{{ $mapUrl }}" target="_blank" rel="noopener" class="bk-cnt-card__value bk-cnt-card__value--sm">{{ $address }}, {{ config('constants.address.add2') }}</a>
                         </div>
                     </div>
+                    {{-- WhatsApp card commented out
                     <div class="col-xl-3 col-md-6">
                         <div class="bk-cnt-card bk-cnt-card--dark">
                             <span class="bk-cnt-card__icon"><i class="bi bi-whatsapp"></i></span>
@@ -81,6 +82,7 @@
                             <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="bk-btn bk-btn--primary">Start Chat <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
+                    --}}
                 </div>
             </div>
         </section>
@@ -119,8 +121,9 @@
                                         <h3 class="bk-form__title">Send Us Message</h3>
                                         <p class="bk-form__sub">Fields marked * are required</p>
                                     </div>
-                                    <span class="bk-form__badge"><i class="bi bi-clock-history"></i> Reply within 1 business day</span>
+                                    {{-- <span class="bk-form__badge"><i class="bi bi-clock-history"></i> Reply within 1 business day</span> --}}
                                 </div>
+                                @include('frontend.partials.bk-quote-promise')
 
                                 <div class="row g-3">
                                     <div class="col-md-6">

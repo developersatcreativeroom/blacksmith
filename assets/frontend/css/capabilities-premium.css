@@ -353,3 +353,72 @@
   font-weight: 400;
   color: var(--bk-text);
 }
+
+/* Short capability summary and key points */
+.bk-cap__summary {
+  margin: 0 0 26px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--bk-text);
+}
+.bk-cap__title + .bk-cap__summary {
+  margin-top: 18px;
+}
+.bk-cap__points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.bk-cap__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--bk-line);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--bk-ink);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.bk-cap__points li:hover {
+  border-color: rgba(255, 102, 0, 0.4);
+  transform: translateY(-2px);
+}
+.bk-cap__points li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.bk-cap__points i {
+  flex: none;
+  margin-top: 1px;
+  font-size: 18px;
+  color: var(--bk-orange);
+}
+@media (max-width: 575.98px) {
+  .bk-cap__points {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bk-cap__text {
+  margin-bottom: 26px;
+}
+.bk-cap__text p:last-child {
+  margin-bottom: 0;
+}
+.bk-cap__points + .bk-cap-advantage {
+  margin-top: 26px;
+}
+
+/* Tighter spacing between sections */
+.bk-cappg .bk-cap-nav {
+  padding: 60px 0 10px;
+}
+.bk-cap {
+  padding: 70px 0;
+}

@@ -618,3 +618,46 @@ button.bk-pcard__more {
     padding: 30px 24px;
   }
 }
+
+/* Category tiles without photos */
+.bk-pr-tile--noimg {
+  min-height: 230px;
+  background:
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(255, 102, 0, 0.28) 0%, rgba(255, 102, 0, 0) 70%),
+    linear-gradient(160deg, #1b1613 0%, #0b0b0b 100%);
+}
+.bk-pr-tile--noimg::before {
+  display: none;
+}
+
+/* Product cards without photos */
+.bk-pcard--noimg {
+  border-top: 3px solid var(--bk-orange);
+}
+.bk-pcard__badge {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: var(--bk-orange);
+  background: #fff4ec;
+  transition: all 0.4s var(--bk-ease);
+}
+.bk-pcard--noimg:hover .bk-pcard__badge {
+  background: var(--bk-grad);
+  color: #fff;
+}
+.bk-pmodal__content:not(:has(.bk-pmodal__media)) {
+  grid-template-columns: 1fr;
+}
+
+/* Tighter spacing between sections */
+.bk-prodpg .bk-pr-range {
+  padding: 70px 0 10px;
+}
+.bk-pr-line {
+  padding: 70px 0;
+}

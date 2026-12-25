@@ -79,7 +79,9 @@
 
         </div>
 
+        {{-- Tidio chat widget commented out
         <script src="//code.tidio.co/hovby0i2wlpqbj9oahekofij82krkvs2.js" async></script>
+        --}}
 
          <!--Start of Tawk.to Script-->
     <!--Start of Tawk.to Script-->
