@@ -4,7 +4,11 @@
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/about-premium.css') }}?v=20261218" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/products-premium.css') }}?v=20261223b" />
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/capabilities-premium.css') }}?v=20261223c" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/capabilities-premium.css') }}?v=20261228c" />
+@endpush
+
+@push('scripts')
+    <script src="{{ asset('assets/frontend/js/capabilities.js') }}?v=20261228"></script>
 @endpush
 
 @section('content')
@@ -57,9 +61,19 @@
                     <div class="row g-5 {{ $isEven ? 'flex-lg-row-reverse' : '' }}">
                         <div class="col-lg-5" data-aos="{{ $isEven ? 'fade-left' : 'fade-right' }}" data-aos-duration="900">
                             <div class="bk-pr-line__aside">
-                                <div class="bk-ab-media">
-                                    <img src="{{ $img($capability['image']) }}" alt="{{ $capability['nav'] }}" loading="lazy">
-                                    <span class="bk-ab-media__icon"><i class="fal {{ $capability['icon'] }}"></i></span>
+                                <div class="bk-ab-media bk-gallery swiper" role="region" aria-label="{{ $capability['nav'] }} photos">
+                                    <div class="swiper-wrapper">
+                                        @foreach ($capability['gallery'] as $path => $description)
+                                            <div class="swiper-slide">
+                                                <img src="{{ $img($path) }}" alt="{{ $description }}" width="750" height="494" loading="lazy">
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                    <div class="bk-gallery__controls" hidden>
+                                        <button type="button" data-prev aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
+                                        <button type="button" data-toggle aria-label="Pause slideshow"><i class="bi bi-pause-fill"></i></button>
+                                        <button type="button" data-next aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
+                                    </div>
                                 </div>
                                 <div class="bk-pr-cta">
                                     <a href="#quote" class="bk-btn bk-btn--primary" data-product="{{ $capability['nav'] }}">
@@ -134,13 +148,6 @@
                                 </div>
                             @endif
 
-                            @if (!empty($capability['advantage']))
-                                <div class="bk-cap-advantage">
-                                    <h3>{{ $capability['advantage']['title'] }}</h3>
-                                    <p>{{ $capability['advantage']['text'] }}</p>
-                                </div>
-                            @endif
-
                             {{-- Tagline commented out to shorten the page
 
                             @if (!empty($capability['tagline']))
@@ -155,6 +162,14 @@
                             --}}
                         </div>
                     </div>
+
+                    @if (!empty($capability['advantage']))
+                        <div class="bk-cap-advantage">
+                            <h3>{{ $capability['advantage']['title'] }}</h3>
+                            <strong>{{ $capability['advantage']['emphasis'] }}</strong>
+                            <p>{{ $capability['advantage']['text'] }}</p>
+                        </div>
+                    @endif
 
                     {{-- Extra pillar photos commented out to keep one photo per section
                     @if (!empty($capability['pillars']))

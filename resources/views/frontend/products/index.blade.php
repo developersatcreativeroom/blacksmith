@@ -3,7 +3,11 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/about-premium.css') }}?v=20261218" />
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/products-premium.css') }}?v=20261223b" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/products-premium.css') }}?v=20261228gallery" />
+@endpush
+
+@push('scripts')
+    <script src="{{ asset('assets/frontend/js/capabilities.js') }}?v=20261228"></script>
 @endpush
 
 @section('content')
@@ -113,15 +117,32 @@
                     $isEven = $loop->iteration % 2 === 0;
                     [$titleStart, $titleEnd] = $splitTitle($productCategory->name);
                     $categoryUrl = route('products.index', ['category_uuid' => $productCategory->slug]);
+                    $gallery = config('product_galleries.' . $productCategory->slug, []);
                 @endphp
                 <section id="{{ $productCategory->slug }}" class="bk-section bk-pr-line {{ $isEven ? 'bk-pr-line--alt' : '' }}">
                     <div class="container">
                         <div class="row g-5 {{ $isEven ? 'flex-lg-row-reverse' : '' }}">
                             <div class="col-lg-5" data-aos="{{ $isEven ? 'fade-left' : 'fade-right' }}" data-aos-duration="900">
                                 <div class="bk-pr-line__aside">
-                                    <div class="bk-ab-media">
-                                        <img src="{{ \App\Helper::fileUrl($productCategory->image) }}" alt="{{ $productCategory->name }}" loading="lazy">
-                                        <span class="bk-ab-media__icon"><i class="fal {{ $productIcons[$productCategory->slug] ?? 'fa-cogs' }}"></i></span>
+                                    <div class="bk-ab-media bk-gallery swiper" role="region" aria-label="{{ $productCategory->name }} photos">
+                                        <div class="swiper-wrapper">
+                                            @forelse ($gallery as $prefix => $captions)
+                                                @foreach ($captions as $index => $caption)
+                                                    <div class="swiper-slide">
+                                                        <img src="{{ asset('assets/frontend/img/products/gallery/' . $prefix . '-' . ($index + 1) . '.jpg') }}" alt="{{ $caption }}" width="752" height="496" loading="lazy">
+                                                    </div>
+                                                @endforeach
+                                            @empty
+                                                <div class="swiper-slide"><img src="{{ \App\Helper::fileUrl($productCategory->image) }}" alt="{{ $productCategory->name }}" loading="lazy"></div>
+                                            @endforelse
+                                        </div>
+                                        @if ($gallery)
+                                            <div class="bk-gallery__controls" hidden>
+                                                <button type="button" data-prev aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
+                                                <button type="button" data-toggle aria-label="Pause slideshow"><i class="bi bi-pause-fill"></i></button>
+                                                <button type="button" data-next aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="bk-pr-cta">
                                         <a href="#{{ $productCategory->slug }}-products" class="bk-btn bk-btn--primary">
@@ -173,6 +194,24 @@
                     </div>
                 </section>
             @endforeach
+        @endif
+
+        @if (!$isSearch && empty($category))
+            <section id="custom-engineering-fabrication-solutions" class="bk-section bk-custom-solutions">
+                <div class="container">
+                    <span class="bk-eyebrow">Bespoke products and customised manufacturing</span>
+                    <h2 class="bk-heading">Custom Engineering &amp; <span>Fabrication Solutions</span></h2>
+                    <p class="bk-custom-solutions__lead">Your Requirements. Our Engineering. Your Custom Solution.</p>
+                    <div class="bk-custom-solutions__copy bk-pr-content">
+                        <p>At Blacksmith Engineering, we specialise in developing and manufacturing custom-engineered products and fabrication solutions tailored to individual client requirements. We understand that not every application can be addressed with standard products or off-the-shelf solutions. That's why we offer the flexibility to design, modify and manufacture products around your specific needs.</p>
+                        <p>Whether you have an initial concept, a hand-drawn sketch, an existing product requiring modifications or a standard design that needs to be adapted for a particular application, our team can turn your requirements into a practical, engineered solution.</p>
+                        <p>Our approach begins with understanding your application and developing a design that meets its functional and technical requirements. Using advanced 3D CAD modelling and engineering simulation capabilities, we can develop detailed engineering models and drawings, assess structural performance under defined loading conditions and refine designs before manufacturing begins.</p>
+                        <p>From completely new product development and bespoke equipment design to modifications of existing products and components, we bring engineering and manufacturing together under one roof.</p>
+                        <p>With in-house fabrication capabilities encompassing CNC laser cutting, precision press brake bending, welding, sheet metal and structural fabrication, we can take your project from initial concept through engineering development and manufacturing to final inspection and delivery.</p>
+                    </div>
+                    <p class="bk-custom-solutions__closing">No standard solution? No problem. We engineer it, customise it and manufacture it to meet your requirements.</p>
+                </div>
+            </section>
         @endif
 
         @if ($isSearch ? $products->isNotEmpty() : $productCategories->isNotEmpty())

@@ -6,7 +6,12 @@ return [
         'id' => 'engineering-capability',
         'nav' => 'Engineering Capability',
         'icon' => 'fa-drafting-compass',
-        'image' => 'service/service-9c.jpg',
+        'gallery' => [
+            'capabilities/engineering-1.jpg' => 'Measuring a bearing with calipers over engineering drawings',
+            'capabilities/engineering-2.jpg' => 'Designing a steel frame in CAD',
+            'capabilities/engineering-3.jpg' => 'Stress simulation of a mounting bracket',
+            'capabilities/engineering-4.jpg' => 'Machined flange on a technical drawing',
+        ],
         'title' => 'ENGINEERING CAPABILITY',
         // Short version shown on the Capabilities page
         'summary' => 'Engineering is at the core of what we do. Using 3D design software and in-house simulation tools, we develop, analyse and validate designs under defined loading conditions before manufacturing begins, delivering practical, reliable and cost-effective solutions.',
@@ -30,8 +35,12 @@ return [
         'id' => 'reverse-engineering-3d-scanning',
         'nav' => 'Reverse Engineering & 3D Scanning',
         'icon' => 'fa-cube',
-        // 'image' => 'service/service-13d.jpg',
-        'image' => 'service/service-12c.jpg',
+        'gallery' => [
+            'capabilities/handheld-scanning-1.jpg' => 'White handheld 3D scanner aimed at a gearbox housing',
+            'capabilities/handheld-scanning-2.jpg' => 'Handheld laser scanner measuring a steel gear',
+            'capabilities/handheld-scanning-3.jpg' => 'Scanning an impeller on a turntable with a handheld 3D scanner',
+            'capabilities/handheld-scanning-4.jpg' => 'Handheld scanner projecting blue lines onto a valve housing',
+        ],
         'title' => 'REVERSE ENGINEERING & 3D SCANNING',
         // Short version shown on the Capabilities page
         'summary' => 'No drawings? No problem. Using advanced 3D scanning, we turn existing parts into accurate 3D CAD models and manufacturing drawings, bringing obsolete, damaged or undocumented components back into production.',
@@ -50,16 +59,21 @@ return [
             'From intricate profiles and complex surfaces to large fabricated components and legacy equipment, we transform physical parts into usable engineering data, helping customers reproduce, modify or manufacture components without relying solely on original OEM documentation.',
         ],
         'advantage' => [
-            'title' => 'OUR CAPABILITY. YOUR ADVANTAGE.',
-            'text' => 'We turn existing components into engineering-ready 3D models and manufacturing drawings, helping bring obsolete, undocumented and difficult-to-reproduce parts back into production.',
+            'title' => 'NO DRAWINGS. NO DIMENSIONS. NO PROBLEM.',
+            'emphasis' => 'WE REVERSE ENGINEER.',
+            'text' => 'Advanced 3D scanning. Engineering-led CAD recreation. Manufacturing-ready drawings.',
         ],
     ],
     [
         'id' => 'end-to-end-metal-fabrication',
         'nav' => 'End-to-End Metal Fabrication',
         'icon' => 'fa-industry-alt',
-        // 'image' => 'case/case-3a.jpg',
-        'image' => 'blog/blog-20c.jpg',
+        'gallery' => [
+            'capabilities/fabrication-1.jpg' => 'Steel tubing clamped to a fabrication table',
+            'capabilities/fabrication-2.jpg' => 'Grinding a welded frame corner',
+            'capabilities/fabrication-3.jpg' => 'Fabricated steel platform and staircase',
+            'capabilities/fabrication-4.jpg' => 'Completed steel skid frame',
+        ],
         'title' => 'END-TO-END METAL FABRICATION',
         // Short version shown on the Capabilities page
         'summary' => 'We manage projects from initial concept and engineering design through to fabrication and final delivery, giving you a single point of responsibility, better coordination and greater control over quality and timelines.',
@@ -78,8 +92,12 @@ return [
         'id' => 'cnc-laser-cutting',
         'nav' => 'CNC Laser Cutting',
         'icon' => 'fa-bolt',
-        // 'image' => 'case/project-12d.jpg',
-        'image' => 'service/service-6b.jpg',
+        'gallery' => [
+            'capabilities/laser-1.jpg' => 'Laser nozzle cutting a steel plate',
+            'capabilities/laser-2.jpg' => 'CNC flatbed laser cutter in operation',
+            'capabilities/laser-3.jpg' => 'Nested profiles cut from sheet metal',
+            'capabilities/laser-4.jpg' => 'Stack of laser-cut steel flanges',
+        ],
         'title' => 'CNC LASER CUTTING',
         // Short version shown on the Capabilities page
         'summary' => 'Advanced CNC laser cutting turns your CAD designs into precision-cut metal components with clean edges, consistent profiles and excellent repeatability, from simple profiles to intricate geometries.',
@@ -98,8 +116,12 @@ return [
         'id' => 'cnc-press-brake-bending-metal-forming',
         'nav' => 'CNC Press Brake Bending & Metal Forming',
         'icon' => 'fa-layer-group',
-        // 'image' => 'chose/chose-img-6d.jpg',
-        'image' => 'blog/blog-11c.jpg',
+        'gallery' => [
+            'capabilities/forming-1.jpg' => 'Press brake forming sheet metal in a V die',
+            'capabilities/forming-2.jpg' => 'Hydraulic CNC press brake',
+            'capabilities/forming-3.jpg' => 'Segmented press brake tooling',
+            'capabilities/forming-4.jpg' => 'Folded steel channels and brackets',
+        ],
         'title' => 'CNC PRESS BRAKE BENDING & METAL FORMING',
         // Short version shown on the Capabilities page
         'summary' => 'Modern CNC hydraulic press brake technology delivers accurate bends, consistent angles and repeatable forming, from lightweight sheet metal profiles to heavy-duty fabricated sections.',
@@ -119,8 +141,12 @@ return [
         'id' => 'welding-fabrication',
         'nav' => 'Welding & Fabrication',
         'icon' => 'fa-fire',
-        // 'image' => 'case/case-5b.jpg',
-        'image' => 'case/project-12d.jpg',
+        'gallery' => [
+            'capabilities/welding-1.jpg' => 'Welder joining structural steel',
+            'capabilities/welding-2.jpg' => 'Close-up of a finished fillet weld',
+            'capabilities/welding-3.jpg' => 'TIG welding a stainless steel tube',
+            'capabilities/welding-4.jpg' => 'Welding a large steel frame',
+        ],
         'title' => 'WELDING & FABRICATION',
         // Short version shown on the Capabilities page
         'summary' => 'In-house welding for general-purpose and structural applications, carried out to applicable Australian Standards, project specifications and established welding procedures, with a focus on weld integrity and long-term reliability.',
@@ -150,8 +176,12 @@ return [
         'id' => 'quality-assurance-inspection-packaging',
         'nav' => 'Quality Assurance, Inspection & Packaging',
         'icon' => 'fa-clipboard-check',
-        // 'image' => 'case/project-11d.jpg',
-        'image' => 'service/service-8c.jpg',
+        'gallery' => [
+            'capabilities/quality-1.jpg' => 'Checking bracket dimensions with calipers',
+            'capabilities/quality-2.jpg' => 'Inspecting a weld with a gauge',
+            'capabilities/quality-3.jpg' => 'Checking components against technical drawings',
+            'capabilities/quality-4.jpg' => 'Metal components secured in foam for shipping',
+        ],
         'title' => 'Quality Assurance, Inspection & Packaging',
         // Short version shown on the Capabilities page
         'summary' => 'Quality is part of every stage of our process. Every completed product is inspected for dimensional accuracy, workmanship and compliance with approved drawings, then carefully packaged for safe delivery.',

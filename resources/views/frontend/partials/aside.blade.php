@@ -8,7 +8,7 @@
     <div class="offset-sidebar">
         <div class="offset-widget offset-logo mb-30">
             <a href="{{ route('home.index') }}">
-                <img src="{{ asset('assets/frontend/img/logo/blacksmith-logo-white.png') }}" alt="Blacksmith Engineering">
+                <img src="{{ asset('assets/frontend/img/logo/blacksmith.svg') }}#light" width="230" style="max-width: 100%; height: auto;" alt="Blacksmith Engineering and Fabrication Pty Ltd">
             </a>
         </div>
         <div class="mobile-menu"></div>
@@ -46,10 +46,16 @@
                         {{ config('constants.address.contact3') }}
                     </a>
                 </p>
-                <p>
+                <p class="bk-sidebar-email">
                     <a href="{{ config('constants.social-links.email') }}">
                         <i class="fal fa-envelope-open"></i>
-                        {{ config('constants.address.email') }}
+                        <span>{{ config('constants.address.email') }}</span>
+                    </a>
+                </p>
+                <p class="bk-sidebar-email">
+                    <a href="mailto:{{ config('constants.address.secondary_email') }}">
+                        <i class="fal fa-envelope-open"></i>
+                        <span>{{ config('constants.address.secondary_email') }}</span>
                     </a>
                 </p>
             </div>

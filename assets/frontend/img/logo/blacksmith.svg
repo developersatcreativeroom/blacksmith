@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 148" width="816" height="148">
+  <title>Blacksmith Engineering AND Fabrication Pty Ltd</title>
+  <style>
+    #light:target .letters, #light:target text { fill: white; }
+  </style>
+  <g id="light">
+    <g class="letters" fill="#080808">
+      <path fill-rule="evenodd" d="M0 1H60C86 1 92 26 76 36C96 46 88 74 62 74H0ZM21 18V29H58C69 29 69 18 58 18ZM21 45V57H60C71 57 71 45 60 45Z"/>
+      <path d="M95 1H116V55H164L153 74H95Z"/>
+      <path d="M160 74L202 8Q214 -7 226 8L269 74H244L214 21L184 74Z"/>
+      <path d="M324 1V19H300C278 19 278 56 300 56H324V74H298C250 74 250 1 298 1Z"/>
+      <path d="M328 1H349V32L382 1H410L369 37L412 74H381L349 43V74H328Z"/>
+      <path d="M506 1L495 19H451C441 19 441 29 451 29H478C514 29 514 74 478 74H418L429 56H478C488 56 488 45 478 45H451C414 45 414 1 451 1Z"/>
+      <path d="M512 74V11Q512 1 522 1H529L561 41L593 1H600Q610 1 610 11V74H590V33L565 65Q561 70 557 65L532 33V74ZM620 1H641V74H620ZM737 1H758V28H795V1H816V74H795V45H758V74H737Z"/>
+    </g>
+    <g fill="#ff7600">
+      <path d="M168 42H259Q255 52 238 56C226 59 227 69 237 72V74H196V72C206 69 207 59 195 56Q176 53 168 42Z"/>
+      <path d="M649 3Q649 1 651 1H661L666 6H675L681 1H694Q720 1 731 29L729 32Q716 21 701 22Q693 23 693 33L699 71Q699 74 696 74H672Q669 74 669 71L675 33Q675 22 666 21L661 26H651Q649 26 649 24Z"/>
+    </g>
+    <text x="0" y="122" textLength="816" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="900" letter-spacing="1" fill="#414141">ENGINEERING AND FABRICATION PTY LTD</text>
+    <path fill="#f56b10" d="M0 143H816V148H0Z"/>
+  </g>
+</svg>

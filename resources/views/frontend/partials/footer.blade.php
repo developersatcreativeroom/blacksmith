@@ -11,8 +11,8 @@
             <div class="row mb-25">
                 <div class="col-xxl-3 col-lg-4 col-md-6">
                     <div class="footer__widget mb-30 px-xxl-3">
-                        <a href="{{ route('home.index') }}"><img src="{{ asset('assets/frontend/img/logo/blacksmith-logo-white.png') }}"
-                                alt="Logo"></a>
+                        <a href="{{ route('home.index') }}"><img src="{{ asset('assets/frontend/img/logo/blacksmith.svg') }}#light"
+                                alt="Blacksmith Engineering and Fabrication Pty Ltd"></a>
                         <p class="footer__description mt-40">An engineering-led metal fabrication and industrial solutions company, delivering engineering design, precision manufacturing, fabrication, inspection and final delivery. </p>
                     </div>
                 </div>

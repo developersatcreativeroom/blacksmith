@@ -29,8 +29,8 @@
                 <div class="col header-brand">
                     <div class="logo-area">
                         <a class="front" href="{{ route('home.index') }}"><img
-                                src="{{ asset('assets/frontend/img/logo/blacksmith-logo.png') }}"
-                                alt="Blacksmith" width="220" height="21" style="height: auto;"></a>
+                                src="{{ asset('assets/frontend/img/logo/blacksmith.svg') }}"
+                                alt="Blacksmith Engineering and Fabrication Pty Ltd" width="220" height="40" style="height: auto;"></a>
                     </div>
                 </div>
                 <div class="col-auto header-navigation">

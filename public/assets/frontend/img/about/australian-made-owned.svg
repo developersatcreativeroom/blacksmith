@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 390" role="img" aria-labelledby="title">
+  <title id="title">Australian Made and Owned</title>
+  <path fill="#007e69" d="M210 12 398 320H22Z"/>
+  <path fill="none" stroke="#ffcb36" stroke-width="24" stroke-linecap="round" d="M82 208c60 45 96-62 145-46 20 7 31 28 41 43"/>
+  <path fill="none" stroke="#ffcb36" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" d="m272 254 27-49c19-32 38-25 53-2m-79 51 34 54"/>
+  <text x="210" y="355" fill="#007e69" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" textLength="389" lengthAdjust="spacingAndGlyphs">AUSTRALIAN MADE</text>
+  <text x="210" y="386" fill="#007e69" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" textLength="305" lengthAdjust="spacingAndGlyphs">AND OWNED</text>
+</svg>

@@ -63,6 +63,7 @@
                             <span class="bk-cnt-card__icon"><i class="fal fa-envelope"></i></span>
                             <small>Email Us</small>
                             <a href="mailto:{{ $email }}" class="bk-cnt-card__value">{{ $email }}</a>
+                            <a href="mailto:{{ config('constants.address.secondary_email') }}" class="bk-cnt-card__value">{{ config('constants.address.secondary_email') }}</a>
                             <span class="bk-cnt-card__note">Drawings &amp; RFQs welcome</span>
                         </div>
                     </div>

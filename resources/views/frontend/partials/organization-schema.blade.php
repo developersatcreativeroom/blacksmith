@@ -8,8 +8,8 @@
     "alternateName": ["Blacksmith"],
     "url": "http://localhost/",
     "description": "Blacksmith Engineering is an engineering-led metal fabrication and industrial solutions company, bringing together engineering design, structural analysis, advanced manufacturing and practical fabrication expertise. Capabilities include reverse engineering and 3D scanning, CNC laser cutting, CNC press brake bending, welding and fabrication with NDT, and quality assurance and inspection.",
-    "telephone": ["+91-98785-99020", "+91-98155-24499"],
-    "email": "info@blacksmith.local",
+    "telephone": ["+61 452 002 880", "+61 468 323 326"],
+    "email": "info@blacksmithengineering.com.au",
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "Unit 7, 6–8 Ryelane St",
@@ -43,8 +43,8 @@
     ],
     "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+91-98785-99020",
-        "email": "info@blacksmith.local",
+        "telephone": "+61 452 002 880",
+        "email": "info@blacksmithengineering.com.au",
         "contactType": "sales",
         "availableLanguage": ["English", "Hindi", "Punjabi"]
     }

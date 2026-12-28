@@ -793,6 +793,17 @@
 .bk-collage__chip i {
   color: var(--bk-orange);
 }
+.bk-collage__chip:has(img) {
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
+  animation: none;
+}
+.bk-collage__chip img {
+  display: block;
+  width: clamp(48px, 5vw, 66px);
+  height: auto;
+}
 .bk-collage__dots {
   position: absolute;
   top: -30px;
@@ -1741,19 +1752,19 @@
 }
 .bk-field > span {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--bk-ink);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 .bk-field input,
 .bk-field textarea {
   width: 100%;
   height: auto;
-  padding: 15px 18px;
-  border-radius: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
   border: 1.5px solid var(--bk-line);
-  background: var(--bk-cream);
+  background: #f6f4f2;
   font-size: 16px;
   color: var(--bk-ink);
   transition: all 0.3s var(--bk-ease);

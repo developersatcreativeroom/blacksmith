@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261223f" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261228badge3" />
 @endpush
 
 @section('content')
@@ -239,7 +239,7 @@
                                 <small>Engineering &amp;<br>Fabrication Capabilities</small>
                             </div>
                             <div class="bk-collage__chip">
-                                <i class="fas fa-badge-check"></i> Made in India
+                                <img src="{{ $img('about/australian-made-owned.svg') }}" alt="Australian Made and Owned" width="130" height="121">
                             </div>
                             <span class="bk-collage__dots" aria-hidden="true"></span>
                         </div>
@@ -588,31 +588,31 @@
                                 </div>
                                 @include('frontend.partials.bk-quote-promise')
                                 <div class="row g-3">
-                                    <div class="col-md-6">
+<div class="col-md-6">
                                         <label class="bk-field">
                                             <span>Full Name *</span>
-                                            <input type="text" name="name" placeholder="John Smith" required maxlength="255">
+                                            <input type="text" name="name" placeholder="Enter Full Name" required maxlength="255">
                                         </label>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label class="bk-field">
-                                            <span>Phone Number *</span>
-                                            <input type="tel" name="phone" placeholder="10-digit mobile number" required maxlength="10" pattern="\d{10}" inputmode="numeric">
-                                        </label>
-                                    </div>
-                                    <div class="col-md-6">
+<div class="col-md-6">
                                         <label class="bk-field">
                                             <span>Email Address *</span>
-                                            <input type="email" name="email" placeholder="you@company.com" required maxlength="255">
+                                            <input type="email" name="email" placeholder="Enter Email Address" required maxlength="255">
                                         </label>
                                     </div>
-                                    <div class="col-md-6">
+<div class="col-md-6">
+                                        <label class="bk-field">
+                                            <span>Phone Number *</span>
+                                            <input type="tel" name="phone" placeholder="Enter Phone Number" required maxlength="10" pattern="\d{10}" inputmode="numeric">
+                                        </label>
+                                    </div>
+<div class="col-md-6">
                                         <label class="bk-field">
                                             <span>Company Name</span>
-                                            <input type="text" name="company_name" placeholder="Your company" maxlength="255">
+                                            <input type="text" name="company_name" placeholder="Enter Company Name" maxlength="255">
                                         </label>
                                     </div>
-                                    <div class="col-12">
+<div class="col-12">
                                         <label class="bk-field">
                                             <span>Product / Requirement *</span>
                                             <input type="text" name="subject" id="bkQuoteSubject" placeholder="e.g. Custom storage rack, laser-cut parts" required maxlength="255">

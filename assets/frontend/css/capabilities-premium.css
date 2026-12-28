@@ -137,25 +137,32 @@
 
 /* Capability advantage box */
 .bk-cap-advantage {
-  margin-top: 30px;
-  padding: 28px 30px;
-  border-radius: 20px;
-  border-left: 4px solid var(--bk-orange);
-  background: linear-gradient(120deg, rgba(255, 102, 0, 0.12) 0%, rgba(255, 138, 61, 0.03) 100%);
+  width: fit-content;
+  max-width: 100%;
+  margin: 30px auto 0;
+  padding: 20px clamp(18px, 3vw, 30px);
+  text-align: center;
+  border-radius: 16px;
+  background: #181818;
 }
 .bk-cap-advantage h3 {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  color: var(--bk-ink);
-  margin-bottom: 10px;
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.25;
+  text-wrap: balance;
+  color: #fff;
+}
+.bk-cap-advantage strong {
+  display: block;
+  margin: 8px 0;
+  font-size: clamp(17px, 2vw, 22px);
+  color: #ff8a33;
 }
 .bk-cap-advantage p {
   margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.75;
-  color: var(--bk-ink);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.5;
+  color: #f5f5f5;
 }
 
 /* NDT block */
@@ -411,9 +418,6 @@
 .bk-cap__text p:last-child {
   margin-bottom: 0;
 }
-.bk-cap__points + .bk-cap-advantage {
-  margin-top: 26px;
-}
 
 /* Tighter spacing between sections */
 .bk-cappg .bk-cap-nav {
@@ -421,4 +425,39 @@
 }
 .bk-cap {
   padding: 70px 0;
+}
+
+.bk-cappg .bk-gallery img {
+  display: block;
+  height: auto;
+  aspect-ratio: 750 / 494;
+  transform: none;
+}
+.bk-gallery::after {
+  z-index: 1;
+}
+.bk-gallery__controls:not([hidden]) {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  bottom: 14px;
+  right: 14px;
+}
+.bk-gallery__controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  background: rgba(11, 11, 11, .7);
+  color: white;
+  font-size: 18px;
+}
+.bk-gallery__controls button:hover,
+.bk-gallery__controls button:focus-visible {
+  background: #ab4200;
+  outline: 2px solid white;
 }
