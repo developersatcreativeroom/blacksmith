@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261228badge3" />
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/home-premium.css') }}?v=20261230a" />
 @endpush
 
 @section('content')
@@ -48,12 +48,12 @@
         ];
 
         $industries = [
-            ['icon' => 'fa-mountain', 'name' => 'Mining and Resources', 'text' => 'Heavy-duty fabricated equipment', 'image' => 'service/service-1a.jpg'],
-            ['icon' => 'fa-oil-can', 'name' => 'Oil and Gas', 'text' => 'Skids, frames and structural assemblies', 'image' => 'service/service-13d.jpg'],
-            ['icon' => 'fa-truck-moving', 'name' => 'Transport and Heavy Equipment', 'text' => 'Engineered transport frames', 'image' => 'case/project-16d.jpg'],
-            ['icon' => 'fa-tractor', 'name' => 'Agriculture', 'text' => 'Durable fabricated components', 'image' => 'service/service-5b.jpg'],
-            ['icon' => 'fa-industry', 'name' => 'Manufacturing and Industrial Processing', 'text' => 'Custom equipment and assemblies', 'image' => 'case/case-6b.jpg'],
-            ['icon' => 'fa-hard-hat', 'name' => 'Construction and Infrastructure', 'text' => 'Structural fabrication and access systems', 'image' => 'about/about-img-3c.jpg'],
+            ['icon' => 'fa-mountain', 'name' => 'Mining and Resources', 'text' => 'Heavy-duty fabricated equipment', 'image' => 'industries/mining.jpg'],
+            ['icon' => 'fa-oil-can', 'name' => 'Oil and Gas', 'text' => 'Skids, frames and structural assemblies', 'image' => 'industries/oil-gas.jpg'],
+            ['icon' => 'fa-truck-moving', 'name' => 'Transport and Heavy Equipment', 'text' => 'Engineered transport frames', 'image' => 'industries/transport.jpg'],
+            ['icon' => 'fa-tractor', 'name' => 'Agriculture', 'text' => 'Durable fabricated components', 'image' => 'industries/agriculture.jpg'],
+            ['icon' => 'fa-industry', 'name' => 'Manufacturing and Industrial Processing', 'text' => 'Custom equipment and assemblies', 'image' => 'industries/manufacturing.jpg'],
+            ['icon' => 'fa-hard-hat', 'name' => 'Construction and Infrastructure', 'text' => 'Structural fabrication and access systems', 'image' => 'industries/construction.jpg'],
         ];
 
         $values = [
@@ -239,7 +239,8 @@
                                 <small>Engineering &amp;<br>Fabrication Capabilities</small>
                             </div>
                             <div class="bk-collage__chip">
-                                <img src="{{ $img('about/australian-made-owned.svg') }}" alt="Australian Made and Owned" width="130" height="121">
+                                {{-- <img src="{{ $img('about/australian-made-owned.svg') }}" alt="Australian Made and Owned" width="130" height="121"> --}}
+                                <img src="{{ $img('about/australian-made.png') }}" alt="Australian Made" width="554" height="554">
                             </div>
                             <span class="bk-collage__dots" aria-hidden="true"></span>
                         </div>
@@ -310,9 +311,16 @@
                                     <span class="bk-cat__num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                     <span class="bk-cat__thumb">
                                         <span class="bk-cat__placeholder"><i class="fal fa-cogs"></i></span>
-                                        @if ($category->image)
+                                        {{-- @if ($category->image)
                                             <img src="{{ \App\Helper::fileUrl($category->image) }}" alt="{{ $category->name }}" loading="lazy"
                                                 onerror="this.remove()">
+                                        @endif --}}
+                                        {{-- Same first photo as the Products page gallery --}}
+                                        @php $catPrefix = array_key_first(config('product_galleries.' . $category->slug, [])); @endphp
+                                        @if ($catPrefix)
+                                            <img src="{{ $img('products/gallery/' . $catPrefix . '-1.jpg') }}" alt="{{ $category->name }}" loading="lazy" onerror="this.remove()">
+                                        @elseif ($category->image)
+                                            <img src="{{ \App\Helper::fileUrl($category->image) }}" alt="{{ $category->name }}" loading="lazy" onerror="this.remove()">
                                         @endif
                                     </span>
                                     <span class="bk-cat__body">
